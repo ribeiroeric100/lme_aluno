@@ -1,0 +1,146 @@
+/* Mobile responsiveness helpers for lme_aluno (desktop-first pages).
+   Keeps the desktop sidebar, but turns it into a mobile drawer (off-canvas).
+*/
+
+/* Toggle button (in headers) defaults to hidden on desktop */
+.aluno-sidebar-toggle {
+  display: none !important;
+}
+
+.aluno-sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .aluno-sidebar-toggle {
+    display: inline-flex !important;
+  }
+
+  /* Off-canvas sidebar */
+  .flex.h-screen.overflow-hidden > aside {
+    position: fixed;
+    inset: 0 auto 0 0;
+    height: 100vh;
+    width: 18rem !important;
+    max-width: calc(100vw - 56px);
+    z-index: 60;
+    transform: translateX(-105%);
+    transition: transform 180ms ease;
+    will-change: transform;
+  }
+
+  body.aluno-sidebar-open .flex.h-screen.overflow-hidden > aside {
+    transform: translateX(0);
+  }
+
+  .aluno-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 55;
+  }
+
+  body.aluno-sidebar-open .aluno-sidebar-overlay {
+    display: block;
+  }
+
+  body.aluno-sidebar-open {
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  /* Make room for content: sidebar is out of flow now */
+  .flex.h-screen.overflow-hidden > main {
+    width: 100%;
+    overflow: visible !important;
+  }
+
+  /* Profile dropdown must overlay content on mobile */
+  [data-profile-menu] {
+    position: relative;
+    z-index: 80;
+  }
+
+  [data-profile-dropdown] {
+    z-index: 85;
+  }
+
+  /* Reduce paddings on mobile */
+  .flex.h-screen.overflow-hidden > main.p-8 {
+    padding: 16px !important;
+  }
+
+  .flex.h-screen.overflow-hidden > main > .flex-1.p-8,
+  .flex.h-screen.overflow-hidden > main > .flex-1.overflow-y-auto.p-8 {
+    padding: 16px !important;
+  }
+
+  .flex.h-screen.overflow-hidden > main header.px-8 {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  /* Filters: avoid horizontal overflow */
+  .min-w-\[180px\] {
+    min-width: 0 !important;
+    width: 100%;
+  }
+
+  /* Curso intro: stack columns on mobile */
+  [data-intro-layout] {
+    flex-direction: column;
+    padding: 16px !important;
+    gap: 16px !important;
+  }
+
+  .min-w-\[320px\] {
+    min-width: 0 !important;
+  }
+
+  main .sticky.top-24 {
+    position: static !important;
+    top: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Smaller typography in headers */
+  .text-3xl {
+    font-size: 1.5rem !important;
+    line-height: 2rem !important;
+  }
+
+  .text-2xl {
+    font-size: 1.25rem !important;
+    line-height: 1.75rem !important;
+  }
+
+  .text-4xl {
+    font-size: 1.75rem !important;
+    line-height: 2.25rem !important;
+  }
+
+  /* Dashboard in-progress course cards: stack image + content */
+  main .rounded-xl.p-4.border.shadow-sm.flex.gap-5.items-center {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  main .rounded-xl.p-4.border.shadow-sm.flex.gap-5.items-center .w-32.h-24 {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Upcoming classes rows: stack badge below content */
+  main .p-5.flex.items-center.justify-between {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* Reduce large banner overlay padding */
+  .h-64 .p-8 {
+    padding: 16px !important;
+  }
+}

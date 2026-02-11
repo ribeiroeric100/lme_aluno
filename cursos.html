@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+
+<html lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ASS - Realizando Sonhos</title>
+<link rel="shortcut icon" href="logo.ico" type="image/x-icon">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="stylesheet" href="aluno_mobile.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b3fda",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101422",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between shrink-0">
+<div class="flex flex-col gap-6 p-6">
+<!-- User Profile Section -->
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden border border-primary/20">
+<img class="h-full w-full object-contain p-1" alt="ASS Realizando Sonhos" src="./logo.png"/>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-sm font-semibold leading-tight whitespace-normal break-words">ASS Realizando Sonhos</h1>
+<p class="text-slate-500 dark:text-slate-400 text-xs whitespace-normal break-words">Portal do Aluno</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors group" href="index.html">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors group" href="meus_cursos.html">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">book</span>
+<span class="text-sm font-medium">Meus Cursos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-primary bg-primary/5 dark:bg-primary/10 rounded-lg transition-colors" href="cursos.html">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-sm font-bold">Catálogo</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors group" href="certificados.html">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">workspace_premium</span>
+<span class="text-sm font-medium">Certificados</span>
+</a>
+</nav>
+</div>
+
+<div class="p-6 border-t border-slate-100 dark:border-slate-800">
+<p class="text-slate-900 dark:text-white text-sm font-semibold leading-tight whitespace-normal break-words">Associação Realizando sonhos</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs whitespace-normal break-words">64.432.642/0001-42</p>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Header with Search and Title -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-8 py-5 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-4">
+<button type="button" class="aluno-sidebar-toggle h-11 w-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" aria-label="Abrir menu">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">menu</span>
+</button>
+<span class="material-symbols-outlined text-primary text-3xl">school</span>
+<h2 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Catálogo de Cursos</h2>
+</div>
+<div class="relative" data-profile-menu>
+<button type="button" class="flex items-center gap-1 rounded-full px-1 py-1 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" data-profile-button aria-haspopup="menu" aria-expanded="false">
+<span class="relative h-10 w-10 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
+<img data-profile-photo-img class="h-full w-full object-cover hidden" alt="Foto do perfil"/>
+<span data-profile-photo-fallback class="material-symbols-outlined text-[40px] text-slate-500 dark:text-slate-200">account_circle</span>
+</span>
+<span class="material-symbols-outlined text-slate-400">expand_more</span>
+</button>
+<div class="hidden absolute right-0 mt-2 w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-profile-dropdown role="menu">
+<a href="configuracoes.html" class="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" role="menuitem">
+<span class="material-symbols-outlined text-slate-400">badge</span>
+                        Cadastro acadêmico
+                    </a>
+<a href="index.html" class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" role="menuitem">
+<span class="material-symbols-outlined text-slate-400">logout</span>
+                        Sair
+                    </a>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 overflow-y-auto p-8 bg-background-light dark:bg-background-dark">
+<!-- Filter Bar -->
+<section class="flex flex-wrap items-center gap-4 mb-8">
+<div class="flex flex-col gap-1.5 min-w-[180px]">
+<label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Categoria</label>
+<select id="categoryFilter" class="bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-700 dark:text-white focus:border-primary focus:ring-0">
+<option value="">Todas categorias</option>
+<option value="AGRICULTURA">AGRICULTURA</option>
+<option value="AGROINDÚSTRIA">AGROINDÚSTRIA</option>
+<option value="AQUICULTURA">AQUICULTURA</option>
+<option value="ATIVIDADES DE APOIO AGROSSILVIPASTORIL">ATIVIDADES DE APOIO AGROSSILVIPASTORIL</option>
+<option value="ATIVIDADES RELATIVAS A PRESTAÇÃO DE SERVIÇOS">ATIVIDADES RELATIVAS A PRESTAÇÃO DE SERVIÇOS</option>
+<option value="PECUÁRIA">PECUÁRIA</option>
+<option value="SILVICULTURA">SILVICULTURA</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5 min-w-[180px]">
+<label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Duração</label>
+<select id="durationFilter" class="bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-700 dark:text-white focus:border-primary focus:ring-0">
+<option value="any">Qualquer duração</option>
+<option value="lte24">Até 24 horas</option>
+<option value="32">32 horas</option>
+<option value="40">40 horas</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5 min-w-[180px]">
+<label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Status</label>
+<select id="statusFilter" class="bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-700 dark:text-white focus:border-primary focus:ring-0">
+<option value="any">Todos os status</option>
+<option value="Novos">Novos</option>
+<option value="Mais Populares">Mais Populares</option>
+<option value="Em Breve">Em Breve</option>
+</select>
+</div>
+<button id="clearFiltersBtn" type="button" class="mt-6 flex items-center gap-2 text-slate-500 hover:text-primary transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-[20px]">filter_alt_off</span>
+                        Limpar Filtros
+                    </button>
+
+<div class="flex flex-col gap-1.5 min-w-[180px] flex-1 ml-auto">
+<label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider" for="searchInput">Pesquisar</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+<input id="searchInput" type="search" placeholder="Buscar curso..." class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-700 dark:text-white pl-10 pr-3 py-2.5 focus:border-primary focus:ring-0" />
+</div>
+</div>
+</section>
+<!-- Course Grid -->
+<div id="courseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+<!-- Pagination -->
+<div class="mt-12 flex justify-center">
+<nav id="pagination" class="flex items-center gap-1"></nav>
+</div>
+</div>
+</main>
+</div>
+
+<script>
+    (function () {
+        const PHOTO_KEY = "profilePhotoDataUrl";
+        const root = document.querySelector("[data-profile-menu]");
+        if (!root) return;
+        const button = root.querySelector("[data-profile-button]");
+        const dropdown = root.querySelector("[data-profile-dropdown]");
+        if (!button || !dropdown) return;
+
+        function getStoredPhoto() {
+            try {
+                return localStorage.getItem(PHOTO_KEY);
+            } catch {
+                return null;
+            }
+        }
+
+        function applyProfilePhoto() {
+            const photo = getStoredPhoto();
+            const images = document.querySelectorAll("[data-profile-photo-img]");
+            const fallbacks = document.querySelectorAll("[data-profile-photo-fallback]");
+
+            images.forEach((img) => {
+                if (!(img instanceof HTMLImageElement)) return;
+                if (photo) {
+                    img.src = photo;
+                    img.classList.remove("hidden");
+                } else {
+                    img.removeAttribute("src");
+                    img.classList.add("hidden");
+                }
+            });
+
+            fallbacks.forEach((icon) => {
+                if (photo) icon.classList.add("hidden");
+                else icon.classList.remove("hidden");
+            });
+        }
+
+        function closeDropdown() {
+            dropdown.classList.add("hidden");
+            button.setAttribute("aria-expanded", "false");
+        }
+
+        function toggleDropdown() {
+            const isHidden = dropdown.classList.contains("hidden");
+            dropdown.classList.toggle("hidden", !isHidden);
+            button.setAttribute("aria-expanded", String(isHidden));
+        }
+
+        button.addEventListener("click", (e) => {
+            e.stopPropagation();
+            toggleDropdown();
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!root.contains(e.target)) closeDropdown();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeDropdown();
+        });
+
+        applyProfilePhoto();
+    })();
+</script>
+
+<script>
+    const courses = [
+        { title: "AGRICULTURA ORGÂNICA", horas: 24, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CULTIVO DE ESPÉCIES FRUTÍFERAS (BANANA)", horas: 24, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CULTIVO DE ESPÉCIES FRUTÍFERAS (MAMÃO)", horas: 24, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CULTIVO DE ESPÉCIES FRUTÍFERAS RASTEIRAS (ABACAXI)", horas: 24, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CULTIVO DE HORTALIÇAS FOLHOSAS", horas: 24, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CULTIVO DE OLERÍCULAS DE FRUTOS E SEMENTES", horas: 24, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CULTIVO DE OLERÍCULAS DE RAÍZES, BULBOS E TUBÉRCULOS", horas: 24, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CULTIVO DE PLANTAS AGROALIMENTARES - MANDIOCA", horas: 24, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CULTIVO DE PLANTAS AGROALIMENTARES - MILHO", horas: 24, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CULTIVO DE PLANTAS AGROINDUSTRIAIS - CANA DE AÇÚCAR", horas: 24, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CULTIVO DE PLANTAS MEDICINAIS", horas: 24, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CULTIVO DE PLANTAS ORNAMENTAIS", horas: 24, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CULTIVO DE TREPADEIRAS FRUTÍFERAS (MARACUJÁ)", horas: 24, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CULTIVO DO AÇAIZEIRO", horas: 24, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "INSPETOR DE CAMPO EM MANEJO INTEGRADO DE PRAGAS EM SOJA", horas: 40, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "PREVENÇÃO E CONTROLE DO FOGO NA AGRICULTURA", horas: 24, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "VIVEIRISTA", horas: 24, vagas: 15, area: "AGRICULTURA", requisito: "Ter idade mínima de 18 anos" },
+
+        { title: "APROVEITAMENTO INTEGRAL DE PRODUTOS DE ORIGEM VEGETAL - BABAÇU", horas: 32, vagas: 15, area: "AGROINDÚSTRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "APROVEITAMENTO INTEGRAL DE PRODUTOS DE ORIGEM VEGETAL - CAJU", horas: 32, vagas: 15, area: "AGROINDÚSTRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "APROVEITAMENTO INTEGRAL DE PRODUTOS DE ORIGEM VEGETAL - MILHO", horas: 32, vagas: 15, area: "AGROINDÚSTRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "BENEFICIAMENTO E CONSERVAÇÃO DE PESCADO", horas: 32, vagas: 15, area: "AGROINDÚSTRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "BENEFICIAMENTO PRIMÁRIO DE FRUTAS", horas: 24, vagas: 15, area: "AGROINDÚSTRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "FABRICAÇÃO ARTESANAL DE CAJUÍNA", horas: 40, vagas: 15, area: "AGROINDÚSTRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "FABRICAÇÃO CASEIRA DE MELADO, AÇÚCAR MASCAVO E RAPADURA", horas: 24, vagas: 15, area: "AGROINDÚSTRIA", requisito: "Ter idade de 18 a 60 anos" },
+        { title: "FABRICAÇÃO DE CACHAÇA", horas: 32, vagas: 15, area: "AGROINDÚSTRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "PRODUÇÃO DE CONSERVAS VEGETAIS, COMPOTAS E FRUTAS CRISTALIZADAS/DESIDRATADOS", horas: 24, vagas: 15, area: "AGROINDÚSTRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "PRODUÇÃO DE DERIVADOS DO LEITE - IOGURTE E DOCE DE LEITE", horas: 32, vagas: 15, area: "AGROINDÚSTRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "PRODUÇÃO DE DERIVADOS DO LEITE - QUEIJOS", horas: 32, vagas: 15, area: "AGROINDÚSTRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "QUALIDADE DO LEITE - IN 76 E IN 77", horas: 24, vagas: 15, area: "AGROINDÚSTRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "TRANSFORMAÇÃO DA MANDIOCA", horas: 32, vagas: 15, area: "AGROINDÚSTRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "TRANSFORMAÇÃO DE PRODUTOS DE ORIGEM ANIMAL EM EMBUTIDOS E DEFUMADOS", horas: 32, vagas: 15, area: "AGROINDÚSTRIA", requisito: "Ter idade mínima de 18 anos" },
+
+        { title: "CARCINICULTURA", horas: 24, vagas: 15, area: "AQUICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CULTIVO DE MEXILHÕES - MITILICULTURA", horas: 24, vagas: 15, area: "AQUICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CULTIVO DE OSTRAS - OSTREICULTURA", horas: 24, vagas: 15, area: "AQUICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "PISCICULTURA", horas: 24, vagas: 15, area: "AQUICULTURA", requisito: "Ter idade mínima de 18 anos" },
+
+        { title: "ADMINISTRAÇÃO DE COOPERATIVAS RURAIS", horas: 40, vagas: 20, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "ADMINISTRAÇÃO DE PROPRIEDADES EM REGIME DE ECONOMIA FAMILIAR", horas: 40, vagas: 20, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "APLICAÇÃO DE AGROTÓXICOS UTILIZANDO PULVERIZADOR AUTOPROPELIDO", horas: 24, vagas: 15, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "APLICAÇÃO DE AGROTÓXICOS UTILIZANDO PULVERIZADOR COSTAL MANUAL", horas: 24, vagas: 15, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "APLICAÇÃO DE AGROTÓXICOS UTILIZANDO PULVERIZADOR TRATORIZADO", horas: 24, vagas: 15, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CALIBRAÇÃO DE COLHEDORAS AUTOMOTRIZES", horas: 40, vagas: 10, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "NR 31.12 - SEGURANÇA NO TRABALHO EM MÁQUINAS E IMPLEMENTOS AGRÍCOLAS", horas: 16, vagas: 20, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "NR 31.15 - TRABALHO EM ALTURA", horas: 16, vagas: 20, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade de 18 a 60 anos" },
+        { title: "NR 31.7 - SEGURANÇA NO TRABALHO - APLICAÇÃO DE AGROTÓXICO, ADITIVOS, ADJUVANTES E PRODUTOS AFINS", horas: 20, vagas: 20, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "NR 33 - ESPAÇO CONFINADO", horas: 16, vagas: 20, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "OPERAÇÃO DE MÁQUINAS E REGULAGEM DE IMPLEMENTOS AGRÍCOLAS PARA PREPARO E CORREÇÃO DO SOLO", horas: 40, vagas: 10, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "OPERAÇÃO E MANUTENÇÃO BÁSICA DE EMPILHADEIRA", horas: 40, vagas: 15, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "OPERAÇÃO E MANUTENÇÃO DE COLHEDORAS AUTOMOTRIZES", horas: 40, vagas: 10, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade de 18 a 60 anos" },
+        { title: "OPERAÇÃO E MANUTENÇÃO DE MOTOSSERRA", horas: 24, vagas: 15, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "OPERAÇÃO E MANUTENÇÃO DE TRATORES AGRÍCOLAS", horas: 40, vagas: 10, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "OPERAÇÃO E NA MANUTENÇÃO DE SISTEMAS CONVENCIONAIS DE IRRIGAÇÃO POR ASPERSÃO", horas: 32, vagas: 15, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "OPERAÇÃO E NA MANUTENÇÃO DE SISTEMAS DE IRRIGAÇÃO POR GOTEJAMENTO", horas: 32, vagas: 15, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "PILOTAGEM DE DRONES", horas: 24, vagas: 12, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "PILOTAGEM DE DRONES PARA APLICAÇÕES AGRÍCOLAS", horas: 24, vagas: 10, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+        { title: "USO DE DRONES PARA MONITORAMENTO DE ÁREAS AGRÍCOLAS", horas: 24, vagas: 10, area: "ATIVIDADES DE APOIO AGROSSILVIPASTORIL", requisito: "Ter idade mínima de 18 anos" },
+
+        { title: "ANÁLISE E CLASSIFICAÇÃO DE GRÃOS DE ARROZ", horas: 32, vagas: 10, area: "ATIVIDADES RELATIVAS A PRESTAÇÃO DE SERVIÇOS", requisito: "Ter idade mínima de 18 anos" },
+        { title: "ANÁLISE E CLASSIFICAÇÃO DE GRÃOS DE SOJA E MILHO", horas: 32, vagas: 10, area: "ATIVIDADES RELATIVAS A PRESTAÇÃO DE SERVIÇOS", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CONSTRUÇÕES RURAIS: BIODIGESTORES", horas: 32, vagas: 15, area: "ATIVIDADES RELATIVAS A PRESTAÇÃO DE SERVIÇOS", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CONSTRUÇÕES RURAIS: CERCAS ELÉTRICAS", horas: 24, vagas: 15, area: "ATIVIDADES RELATIVAS A PRESTAÇÃO DE SERVIÇOS", requisito: "Ter idade mínima de 18 anos" },
+        { title: "TURISMO RURAL", horas: 24, vagas: 15, area: "ATIVIDADES RELATIVAS A PRESTAÇÃO DE SERVIÇOS", requisito: "Ter idade mínima de 18 anos" },
+
+        { title: "APICULTURA - MANEJO DE ABELHAS SEM FERRÃO", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "APICULTURA AVANÇADA", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "APICULTURA AVANÇADA - PRODUÇÃO DE PRÓPOLIS", horas: 40, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "APICULTURA BÁSICA", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "AVICULTURA BÁSICA", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "AVICULTURA DE CORTE", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "AVICULTURA DE POSTURA", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "BOVINOCULTURA - SILAGEM", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "BOVINOCULTURA DE CORTE - MANEJO ALIMENTAR", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "BOVINOCULTURA DE CORTE - MANEJO SANITÁRIO", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "BOVINOCULTURA DE LEITE – MANEJO ALIMENTAR", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "BOVINOCULTURA DE LEITE MANEJO SANITÁRIO", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CAPRINOCULTURA", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CASQUEAMENTO E FERRAGEAMENTO DE EQUIDEOS", horas: 40, vagas: 12, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "CASQUEAMENTO PREVENTIVO DE BOVINOS", horas: 24, vagas: 12, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "DOMA RACIONAL DE EQUINOS E MUARES", horas: 40, vagas: 10, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "EQUIDEOCULTURA: MANEJO E ALIMENTAÇÃO", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "EXTRAÇÃO E BENEFICIAMENTO DO MEL", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "HIGIENE NA ORDENHA", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "INSEMINAÇÃO ARTIFICIAL EM BOVINOS", horas: 40, vagas: 10, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "MANEJO E RECUPERAÇÃO DE PASTAGENS", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "MANEJO RACIONAL DE BOVINOS DE CORTE", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "OVINOCULTURA", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "RÉDEAS DE EQUINOS E MUARES", horas: 40, vagas: 10, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "SUINOCULTURA", horas: 24, vagas: 15, area: "PECUÁRIA", requisito: "Ter idade mínima de 18 anos" },
+
+        { title: "FLORESTAMENTO", horas: 24, vagas: 15, area: "SILVICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "MANEJO DE FLORESTAS PLANTADAS", horas: 24, vagas: 15, area: "SILVICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "REFLORESTAMENTO", horas: 24, vagas: 15, area: "SILVICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "SISTEMAS AGROFLORESTAIS", horas: 24, vagas: 15, area: "SILVICULTURA", requisito: "Ter idade mínima de 18 anos" },
+        { title: "VIVEIRISTA FLORESTAL", horas: 24, vagas: 15, area: "SILVICULTURA", requisito: "Ter idade mínima de 18 anos" },
+    ];
+
+    const courseGrid = document.getElementById("courseGrid");
+    const pagination = document.getElementById("pagination");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const durationFilter = document.getElementById("durationFilter");
+    const statusFilter = document.getElementById("statusFilter");
+    const clearFiltersBtn = document.getElementById("clearFiltersBtn");
+
+    const PER_PAGE = 12;
+    let currentPage = 1;
+
+    function normalizeText(value) {
+        return String(value || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/\p{Diacritic}/gu, "");
+    }
+
+    function getCourseStatus(course) {
+        if (course.horas === 40) return "Em Breve";
+        if (course.horas === 32) return "Mais Populares";
+        return "Novos";
+    }
+
+    function getFilteredCourses() {
+        const query = normalizeText(searchInput?.value);
+        const selectedCategory = categoryFilter?.value || "";
+        const selectedDuration = durationFilter?.value || "any";
+        const selectedStatus = statusFilter?.value || "any";
+
+        return courses.filter((course) => {
+            if (selectedCategory && course.area !== selectedCategory) return false;
+
+            if (selectedDuration === "lte24" && !(course.horas <= 24)) return false;
+            if (selectedDuration === "32" && course.horas !== 32) return false;
+            if (selectedDuration === "40" && course.horas !== 40) return false;
+
+            if (selectedStatus !== "any" && getCourseStatus(course) !== selectedStatus) return false;
+
+            if (query) {
+                const haystack = normalizeText(
+                    [course.title, course.area, course.requisito, String(course.horas), String(course.vagas)].join(" ")
+                );
+                if (!haystack.includes(query)) return false;
+            }
+
+            return true;
+        });
+    }
+
+    function createCourseCard(course) {
+        const card = document.createElement("div");
+        card.className =
+            "group bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:shadow-xl hover:-translate-y-1 transition-all duration-300";
+
+        const thumb = document.createElement("div");
+        thumb.className = "aspect-video relative overflow-hidden bg-slate-50 dark:bg-slate-800";
+        const img = document.createElement("img");
+        img.className = "w-full h-full object-contain p-6";
+        img.alt = "ASS Realizando Sonhos";
+        img.src = "./logo.png";
+        thumb.appendChild(img);
+
+        const body = document.createElement("div");
+        body.className = "p-5 flex flex-col gap-3";
+
+        const metaRow = document.createElement("div");
+        metaRow.className = "flex items-center justify-between gap-3";
+
+        const hours = document.createElement("div");
+        hours.className = "flex items-center gap-2 text-primary";
+        hours.innerHTML =
+            '<span class="material-symbols-outlined text-[18px]">schedule</span>' +
+            `<span class="text-xs font-bold">${course.horas} horas</span>`;
+
+        const area = document.createElement("span");
+        area.className = "text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400";
+        area.textContent = course.area;
+
+        metaRow.appendChild(hours);
+        metaRow.appendChild(area);
+
+        const title = document.createElement("h3");
+        title.className =
+            "text-slate-900 dark:text-white font-bold leading-tight group-hover:text-primary transition-colors";
+        title.textContent = course.title;
+
+        const desc = document.createElement("p");
+        desc.className = "text-slate-500 dark:text-slate-400 text-sm line-clamp-2";
+        desc.textContent = `Vagas: ${course.vagas} • Requisito: ${course.requisito}`;
+
+        const detailsControl = course.title === "AGRICULTURA ORGÂNICA"
+            ? document.createElement("a")
+            : document.createElement("button");
+
+        detailsControl.className =
+            "mt-2 w-full bg-primary text-white py-2.5 rounded-lg text-sm font-bold hover:bg-primary/90 transition-colors flex items-center justify-center gap-2";
+        detailsControl.innerHTML =
+            'Ver Detalhes <span class="material-symbols-outlined text-[18px]">arrow_forward</span>';
+
+        if (detailsControl.tagName === "A") {
+            detailsControl.href = "curso_intro.html";
+        } else {
+            detailsControl.type = "button";
+        }
+
+        body.appendChild(metaRow);
+        body.appendChild(title);
+        body.appendChild(desc);
+        body.appendChild(detailsControl);
+
+        card.appendChild(thumb);
+        card.appendChild(body);
+        return card;
+    }
+
+    function getTotalPages(filteredCourses) {
+        return Math.max(1, Math.ceil(filteredCourses.length / PER_PAGE));
+    }
+
+    function renderCourses(page) {
+        if (!courseGrid) return;
+        const filteredCourses = getFilteredCourses();
+        const totalPages = getTotalPages(filteredCourses);
+        currentPage = Math.min(Math.max(1, page), totalPages);
+
+        courseGrid.innerHTML = "";
+        if (filteredCourses.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "col-span-full text-center text-slate-500 dark:text-slate-400 py-12";
+            empty.textContent = "Nenhum curso encontrado.";
+            courseGrid.appendChild(empty);
+            return;
+        }
+
+        const start = (currentPage - 1) * PER_PAGE;
+        const pageItems = filteredCourses.slice(start, start + PER_PAGE);
+        for (const course of pageItems) {
+            courseGrid.appendChild(createCourseCard(course));
+        }
+    }
+
+    function createPaginationButton(label, { active = false, onClick } = {}) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className =
+            "w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors font-bold text-sm";
+
+        if (active) {
+            btn.className =
+                "w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold text-sm";
+        }
+
+        btn.textContent = label;
+        if (onClick) btn.addEventListener("click", onClick);
+        return btn;
+    }
+
+    function createIconButton(iconName, { disabled = false, onClick } = {}) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = disabled;
+        btn.className =
+            "w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors";
+        if (disabled) {
+            btn.className += " opacity-50 cursor-not-allowed";
+        }
+        btn.innerHTML = `<span class="material-symbols-outlined">${iconName}</span>`;
+        if (onClick) btn.addEventListener("click", onClick);
+        return btn;
+    }
+
+    function renderPagination() {
+        if (!pagination) return;
+        const filteredCourses = getFilteredCourses();
+        const totalPages = getTotalPages(filteredCourses);
+        pagination.innerHTML = "";
+
+        if (filteredCourses.length === 0 || totalPages <= 1) return;
+
+        pagination.appendChild(
+            createIconButton("chevron_left", {
+                disabled: currentPage <= 1,
+                onClick: () => {
+                    renderCourses(currentPage - 1);
+                    renderPagination();
+                },
+            })
+        );
+
+        for (let page = 1; page <= totalPages; page++) {
+            pagination.appendChild(
+                createPaginationButton(String(page), {
+                    active: page === currentPage,
+                    onClick: () => {
+                        renderCourses(page);
+                        renderPagination();
+                    },
+                })
+            );
+        }
+
+        pagination.appendChild(
+            createIconButton("chevron_right", {
+                disabled: currentPage >= totalPages,
+                onClick: () => {
+                    renderCourses(currentPage + 1);
+                    renderPagination();
+                },
+            })
+        );
+    }
+
+    function goToFirstPageAndRender() {
+        currentPage = 1;
+        renderCourses(1);
+        renderPagination();
+    }
+
+    searchInput?.addEventListener("input", () => {
+        goToFirstPageAndRender();
+    });
+
+    categoryFilter?.addEventListener("change", () => {
+        goToFirstPageAndRender();
+    });
+
+    durationFilter?.addEventListener("change", () => {
+        goToFirstPageAndRender();
+    });
+
+    statusFilter?.addEventListener("change", () => {
+        goToFirstPageAndRender();
+    });
+
+    clearFiltersBtn?.addEventListener("click", () => {
+        if (searchInput) searchInput.value = "";
+        if (categoryFilter) categoryFilter.value = "";
+        if (durationFilter) durationFilter.value = "any";
+        if (statusFilter) statusFilter.value = "any";
+        goToFirstPageAndRender();
+    });
+
+    if (courseGrid && pagination) {
+        renderCourses(1);
+        renderPagination();
+    }
+</script>
+<script src="aluno_ui.js"></script>
+</body></html>
